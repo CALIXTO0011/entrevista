@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perguntas de TI Interativas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 700px;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    .question {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Perguntas de TI Interativas</h1>
+
+<div class="container" id="menu">
+  <h3>Escolha a categoria de perguntas:</h3>
+  <button onclick="startQuiz('soft')">Soft Skills</button>
+  <button onclick="startQuiz('hard')">Hard Skills</button>
+  <button onclick="startQuiz('all')">Todas</button>
+</div>
+
+<div class="container" id="quiz" style="display:none;">
+  <div class="question" id="questionText"></div>
+  <textarea id="answerInput" rows="4" placeholder="Digite sua resposta aqui..."></textarea>
+  <button onclick="nextQuestion()">Próxima pergunta</button>
+</div>
+
+<div class="container" id="results" style="display:none;">
+  <h3>Suas respostas:</h3>
+  <ul id="answersList"></ul>
+  <button onclick="restart()">Reiniciar</button>
+</div>
+
+<script>
+  const softSkills = [
+    "Quais habilidades você acha que são mais importantes para quem está entrando em TI?",
+    "Tem algo que você vê no dia a dia que os iniciantes poderiam praticar mais?",
+    "O que você recomendaria que eu estudasse primeiro, baseado no que você observa no trabalho?",
+    "Tem alguma coisa que você gostaria que tivessem te explicado quando começou em TI?",
+    "Quais erros comuns você vê o pessoal cometendo na área?",
+    "Como você faz para explicar algo técnico de forma simples para quem não entende muito?",
+    "Como você faz quando outra pessoa pensa diferente de você sobre a solução?",
+    "Como você mantém a calma quando as pessoas estão esperando uma solução rápida?",
+    "Qual soft skill você acha que mais te ajudou na sua carreira?"
+  ];
+
+  const hardSkills = [
+    "Quais tipos de problemas aparecem com mais frequência para você resolver?",
+    "Quais ferramentas você usa mais no seu dia a dia?",
+    "Quando algo não tem solução óbvia, como você investiga?",
+    "Que boas práticas você acha fundamentais na área de TI?"
+  ];
+
+  let questions = [];
+  let currentQuestion = 0;
+  let answers = [];
+
+  function startQuiz(type) {
+    if (type === 'soft') questions = softSkills.slice();
+    else if (type === 'hard') questions = hardSkills.slice();
+    else questions = softSkills.concat(hardSkills);
+
+    currentQuestion = 0;
+    answers = [];
+
+    document.getElementById('menu').style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('quiz').style.display = 'block';
+
+    showQuestion();
+  }
+
+  function showQuestion() {
+    document.getElementById('questionText').textContent = questions[currentQuestion];
+    document.getElementById('answerInput').value = '';
+    document.getElementById('answerInput').focus();
+  }
+
+  function nextQuestion() {
+    const answer = document.getElementById('answerInput').value.trim();
+    if (answer === "") {
+      alert("Por favor, digite uma resposta antes de continuar.");
+      return;
+    }
+    answers.push({question: questions[currentQuestion], answer: answer});
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    const list = document.getElementById('answersList');
+    list.innerHTML = '';
+    answers.forEach(a => {
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${a.question}</strong><br>${a.answer}`;
+      list.appendChild(li);
+    });
+
+    document.getElementById('quiz').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+  }
+
+  function restart() {
+    document.getElementById('menu').style.display = 'block';
+    document.getElementById('results').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
